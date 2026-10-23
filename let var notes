@@ -1,0 +1,29 @@
+
+✅[ 1] My JavaScript Variable Scope Notes
+
+If I declare a variable with var inside one function multiple times, the second value will 
+replace the first one because var allows re-declaration in the same function.
+
+If I declare a variable with var inside a function and inside another function nested 
+inside it, then the inner function has its own var variable and it does not change the outer one.
+ike 
+function a{
+    var i=2
+    function(){
+       var i=1
+    }
+}
+If inside the nested function I assign a value to a variable without using var, it will 
+change the variable from the outer function.
+like 
+function a{
+    var i=2
+    function(){
+        i=1
+    }
+}
+
+To avoid accidentally changing variables inside a function or block,  use let in new version (ES6) 
+because its scope is limited to the block { block} only.(starts from one braces to close braces)
+So if I declare a variable with let inside an if block inside a function, and later try to
+declare the same variable name again inside that block, it will give an error, which helps me avoid mistakes.
